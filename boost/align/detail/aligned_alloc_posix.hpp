@@ -11,7 +11,7 @@ Distributed under the Boost Software License, Version 1.0.
 #include <boost/align/detail/is_alignment.hpp>
 #include <boost/assert.hpp>
 #include <stdlib.h>
-
+extern "C" int	posix_memalign (void **, size_t, size_t);
 namespace boost {
 namespace alignment {
 

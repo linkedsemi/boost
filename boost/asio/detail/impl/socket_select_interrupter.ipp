@@ -21,7 +21,8 @@
 
 #if defined(BOOST_ASIO_WINDOWS) \
   || defined(__CYGWIN__) \
-  || defined(__SYMBIAN32__)
+  || defined(__SYMBIAN32__) \
+  || defined(__ZEPHYR__)
 
 #include <cstdlib>
 #include <boost/asio/detail/socket_holder.hpp>
@@ -59,7 +60,7 @@ void socket_select_interrupter::open_descriptors()
   std::size_t addr_len = sizeof(addr);
   memset(&addr, 0, sizeof(addr));
   addr.sin_family = AF_INET;
-  addr.sin_addr.s_addr = socket_ops::host_to_network_long(INADDR_LOOPBACK);
+  addr.sin_addr.s_addr = socket_ops::host_to_network_long(INADDR_ANY);
   addr.sin_port = 0;
   if (socket_ops::bind(acceptor.get(), &addr,
         addr_len, ec) == socket_error_retval)

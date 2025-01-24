@@ -441,10 +441,10 @@ void generic_interconvert_float2rational(To& to, const From& from, const std::in
 template <class To, class From, int Radix>
 void generic_interconvert_float2rational(To& to, const From& from, const std::integral_constant<int, Radix>& /*radix*/)
 {
-   using std::ilogb;
-   using std::scalbn;
-   using std::pow;
-   using std::abs;
+   // using std::ilogb;
+   // using std::scalbn;
+   // using std::pow;
+   // using std::abs;
    //
    // This is almost the same as the binary case above, but we have to use
    // scalbn and ilogb rather than ldexp and frexp, we also only extract
@@ -533,8 +533,8 @@ void generic_interconvert_float2int(To& to, const From& from, const std::integra
 template <class To, class From, int Radix>
 void generic_interconvert_float2int(To& to, const From& from, const std::integral_constant<int, Radix>& /*radix*/)
 {
-   using std::ilogb;
-   using std::scalbn;
+   // using std::ilogb;
+   // using std::scalbn;
    //
    // This is almost the same as the binary case above, but we have to use
    // scalbn and ilogb rather than ldexp and frexp, we also only extract

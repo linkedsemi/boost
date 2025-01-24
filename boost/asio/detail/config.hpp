@@ -690,6 +690,8 @@
 # endif // !defined(BOOST_ASIO_DISABLE_STD_ALIGNED_ALLOC)
 #endif // !defined(BOOST_ASIO_HAS_STD_ALIGNED_ALLOC)
 
+#define BOOST_ASIO_HAS_STD_ALIGNED_ALLOC 1
+
 // Standard library support for std::align.
 #if !defined(BOOST_ASIO_HAS_STD_ALIGN)
 # if !defined(BOOST_ASIO_DISABLE_STD_ALIGN)
@@ -1807,7 +1809,7 @@
 # if !defined(BOOST_ASIO_DISABLE_SIGACTION)
 #  if !defined(BOOST_ASIO_WINDOWS) \
   && !defined(BOOST_ASIO_WINDOWS_RUNTIME) \
-  && !defined(__CYGWIN__)
+  && !defined(__CYGWIN__) && !defined(__ZEPHYR__)
 #   define BOOST_ASIO_HAS_SIGACTION 1
 #  endif // !defined(BOOST_ASIO_WINDOWS)
          //   && !defined(BOOST_ASIO_WINDOWS_RUNTIME)
@@ -1818,7 +1820,7 @@
 // Can use signal().
 #if !defined(BOOST_ASIO_HAS_SIGNAL)
 # if !defined(BOOST_ASIO_DISABLE_SIGNAL)
-#  if !defined(UNDER_CE)
+#  if !defined(UNDER_CE) && !defined(__ZEPHYR__)
 #   define BOOST_ASIO_HAS_SIGNAL 1
 #  endif // !defined(UNDER_CE)
 # endif // !defined(BOOST_ASIO_DISABLE_SIGNAL)
@@ -2223,5 +2225,40 @@
 #  endif // defined(__apple_build_version__)
 # endif // !defined(BOOST_ASIO_DISABLE_SNPRINTF)
 #endif // !defined(BOOST_ASIO_HAS_SNPRINTF)
+
+// Workaround to support Zephyr
+#if defined(__ZEPHYR__)
+// # define ASIO_STANDALONE 1
+// # define ASIO_HAS_EVENTFD 1
+// # define ASIO_HAS_UNISTD_H 1
+
+// # if defined(ASIO_HAS_LOCAL_SOCKETS)
+// #  undef ASIO_HAS_LOCAL_SOCKETS
+// # endif
+
+// # if defined(ASIO_HAS_MSG_NOSIGNAL)
+// #  undef ASIO_HAS_MSG_NOSIGNAL
+// # endif
+
+// Zephyr does not support EFD_CLOEXEC
+# define EFD_CLOEXEC 0
+
+// Add netdb errno for Zephyr
+# define HOST_NOT_FOUND	1	/* Authoritative Answer Host not found.  */
+# define TRY_AGAIN	2	/* Non-Authoritative Host not found,
+				   or SERVERFAIL.  */
+# define NO_RECOVERY	3	/* Non recoverable errors, FORMERR, REFUSED,
+				   NOTIMP.  */
+# define NO_DATA	4	/* Valid name, no data record of requested
+				   type.  */
+
+// Zephyr does not support POLLPRI
+// # define POLLPRI 0
+
+// Zephyr does not support INADDR_LOOPBACK, we define it here
+# ifndef INADDR_LOOPBACK
+#  define INADDR_LOOPBACK	((in_addr_t) 0x7f000001) /* Inet 127.0.0.1.  */
+# endif
+#endif
 
 #endif // BOOST_ASIO_DETAIL_CONFIG_HPP
