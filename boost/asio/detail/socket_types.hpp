@@ -75,8 +75,10 @@
 #  include <sys/select.h>
 # endif
 # include <sys/socket.h>
-# include <sys/uio.h>
-# include <sys/un.h>
+# if !defined(__ZEPHYR__)
+#  include <sys/uio.h>
+#  include <sys/un.h>
+# endif
 # include <netinet/in.h>
 # if !defined(__SYMBIAN32__)
 #  include <netinet/tcp.h>

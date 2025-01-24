@@ -10,8 +10,8 @@ extern "C" {
 #include <signal.h>
 #include <sys/resource.h>
 #include <sys/time.h>
-#include <unistd.h>
 }
+#include <unistd.h>
 
 //#if _POSIX_C_SOURCE >= 200112L
 

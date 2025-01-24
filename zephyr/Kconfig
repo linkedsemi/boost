@@ -1,0 +1,4 @@
+
+config OPENBMC_BOOST
+    bool "openbmc boost"
+    
