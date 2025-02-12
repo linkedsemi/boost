@@ -60,6 +60,7 @@ inline std::error_code get_last_error() noexcept
 #if (_POSIX_C_SOURCE >= 199309L)
 #define BOOST_POSIX_HAS_SIGTIMEDWAIT 1
 #endif
+#undef BOOST_POSIX_HAS_SIGTIMEDWAIT
 
 #elif defined(BOOST_WINDOWS_API)
 namespace windows {namespace extensions {}}
