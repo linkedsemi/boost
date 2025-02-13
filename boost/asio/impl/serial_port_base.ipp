@@ -114,12 +114,12 @@ BOOST_ASIO_SYNC_OP_VOID serial_port_base::baud_rate::store(
     ec = boost::asio::error::invalid_argument;
     BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
   }
-# if defined(_BSD_SOURCE) || defined(_DEFAULT_SOURCE)
-  ::cfsetspeed(&storage, baud);
-# else
-  ::cfsetispeed(&storage, baud);
-  ::cfsetospeed(&storage, baud);
-# endif
+// # if defined(_BSD_SOURCE) || defined(_DEFAULT_SOURCE)
+//   ::cfsetspeed(&storage, baud);
+// # else
+//   ::cfsetispeed(&storage, baud);
+//   ::cfsetospeed(&storage, baud);
+// # endif
 #endif
   ec = boost::system::error_code();
   BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
@@ -130,27 +130,27 @@ BOOST_ASIO_SYNC_OP_VOID serial_port_base::baud_rate::load(
 {
 #if defined(BOOST_ASIO_WINDOWS) || defined(__CYGWIN__)
   value_ = storage.BaudRate;
-#else
-  speed_t baud = ::cfgetospeed(&storage);
-  switch (baud)
-  {
-  // First do those specified by POSIX.
-  case B0: value_ = 0; break;
-  case B50: value_ = 50; break;
-  case B75: value_ = 75; break;
-  case B110: value_ = 110; break;
-  case B134: value_ = 134; break;
-  case B150: value_ = 150; break;
-  case B200: value_ = 200; break;
-  case B300: value_ = 300; break;
-  case B600: value_ = 600; break;
-  case B1200: value_ = 1200; break;
-  case B1800: value_ = 1800; break;
-  case B2400: value_ = 2400; break;
-  case B4800: value_ = 4800; break;
-  case B9600: value_ = 9600; break;
-  case B19200: value_ = 19200; break;
-  case B38400: value_ = 38400; break;
+// #else
+//   speed_t baud = ::cfgetospeed(&storage);
+//   switch (baud)
+//   {
+//   // First do those specified by POSIX.
+//   case B0: value_ = 0; break;
+//   case B50: value_ = 50; break;
+//   case B75: value_ = 75; break;
+//   case B110: value_ = 110; break;
+//   case B134: value_ = 134; break;
+//   case B150: value_ = 150; break;
+//   case B200: value_ = 200; break;
+//   case B300: value_ = 300; break;
+//   case B600: value_ = 600; break;
+//   case B1200: value_ = 1200; break;
+//   case B1800: value_ = 1800; break;
+//   case B2400: value_ = 2400; break;
+//   case B4800: value_ = 4800; break;
+//   case B9600: value_ = 9600; break;
+//   case B19200: value_ = 19200; break;
+//   case B38400: value_ = 38400; break;
   // Now conditionally handle a bunch of extended rates.
 # ifdef B7200
   case B7200: value_ = 7200; break;

@@ -151,8 +151,8 @@ public:
   boost::system::error_code send_break(implementation_type& impl,
       boost::system::error_code& ec)
   {
-    int result = ::tcsendbreak(descriptor_service_.native_handle(impl), 0);
-    descriptor_ops::get_last_error(ec, result < 0);
+    // int result = ::tcsendbreak(descriptor_service_.native_handle(impl), 0);
+    // descriptor_ops::get_last_error(ec, result < 0);
     BOOST_ASIO_ERROR_LOCATION(ec);
     return ec;
   }

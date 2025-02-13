@@ -73,34 +73,34 @@ boost::system::error_code posix_serial_port_service::open(
     return ec;
   }
 
-  // Set up default serial port options.
-  termios ios;
-  s = ::tcgetattr(fd, &ios);
-  descriptor_ops::get_last_error(ec, s < 0);
-  if (s >= 0)
-  {
-#if defined(_BSD_SOURCE) || defined(_DEFAULT_SOURCE)
-    ::cfmakeraw(&ios);
-#else
-    ios.c_iflag &= ~(IGNBRK | BRKINT | PARMRK
-        | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
-    ios.c_oflag &= ~OPOST;
-    ios.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
-    ios.c_cflag &= ~(CSIZE | PARENB);
-    ios.c_cflag |= CS8;
-#endif
-    ios.c_iflag |= IGNPAR;
-    ios.c_cflag |= CREAD | CLOCAL;
-    s = ::tcsetattr(fd, TCSANOW, &ios);
-    descriptor_ops::get_last_error(ec, s < 0);
-  }
-  if (s < 0)
-  {
-    boost::system::error_code ignored_ec;
-    descriptor_ops::close(fd, state, ignored_ec);
-    BOOST_ASIO_ERROR_LOCATION(ec);
-    return ec;
-  }
+//   // Set up default serial port options.
+//   termios ios;
+//   s = ::tcgetattr(fd, &ios);
+//   descriptor_ops::get_last_error(ec, s < 0);
+//   if (s >= 0)
+//   {
+// #if defined(_BSD_SOURCE) || defined(_DEFAULT_SOURCE)
+//     ::cfmakeraw(&ios);
+// #else
+//     ios.c_iflag &= ~(IGNBRK | BRKINT | PARMRK
+//         | ISTRIP | INLCR | IGNCR | ICRNL | IXON);
+//     ios.c_oflag &= ~OPOST;
+//     ios.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
+//     ios.c_cflag &= ~(CSIZE | PARENB);
+//     ios.c_cflag |= CS8;
+// #endif
+//     ios.c_iflag |= IGNPAR;
+//     ios.c_cflag |= CREAD | CLOCAL;
+//     s = ::tcsetattr(fd, TCSANOW, &ios);
+//     descriptor_ops::get_last_error(ec, s < 0);
+//   }
+//   if (s < 0)
+//   {
+//     boost::system::error_code ignored_ec;
+//     descriptor_ops::close(fd, state, ignored_ec);
+//     BOOST_ASIO_ERROR_LOCATION(ec);
+//     return ec;
+//   }
 
   // We're done. Take ownership of the serial port descriptor.
   if (descriptor_service_.assign(impl, fd, ec))
@@ -119,13 +119,13 @@ boost::system::error_code posix_serial_port_service::do_set_option(
     const void* option, boost::system::error_code& ec)
 {
   termios ios;
-  int s = ::tcgetattr(descriptor_service_.native_handle(impl), &ios);
-  descriptor_ops::get_last_error(ec, s < 0);
-  if (s < 0)
-  {
-    BOOST_ASIO_ERROR_LOCATION(ec);
-    return ec;
-  }
+  // int s = ::tcgetattr(descriptor_service_.native_handle(impl), &ios);
+  // descriptor_ops::get_last_error(ec, s < 0);
+  // if (s < 0)
+  // {
+  //   BOOST_ASIO_ERROR_LOCATION(ec);
+  //   return ec;
+  // }
 
   if (store(option, ios, ec))
   {
@@ -133,8 +133,8 @@ boost::system::error_code posix_serial_port_service::do_set_option(
     return ec;
   }
 
-  s = ::tcsetattr(descriptor_service_.native_handle(impl), TCSANOW, &ios);
-  descriptor_ops::get_last_error(ec, s < 0);
+  // s = ::tcsetattr(descriptor_service_.native_handle(impl), TCSANOW, &ios);
+  // descriptor_ops::get_last_error(ec, s < 0);
   BOOST_ASIO_ERROR_LOCATION(ec);
   return ec;
 }
@@ -145,13 +145,13 @@ boost::system::error_code posix_serial_port_service::do_get_option(
     void* option, boost::system::error_code& ec) const
 {
   termios ios;
-  int s = ::tcgetattr(descriptor_service_.native_handle(impl), &ios);
-  descriptor_ops::get_last_error(ec, s < 0);
-  if (s < 0)
-  {
-    BOOST_ASIO_ERROR_LOCATION(ec);
-    return ec;
-  }
+  // int s = ::tcgetattr(descriptor_service_.native_handle(impl), &ios);
+  // descriptor_ops::get_last_error(ec, s < 0);
+  // if (s < 0)
+  // {
+  //   BOOST_ASIO_ERROR_LOCATION(ec);
+  //   return ec;
+  // }
 
   load(option, ios, ec);
   BOOST_ASIO_ERROR_LOCATION(ec);
