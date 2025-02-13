@@ -79,7 +79,9 @@ context::context(context::method m)
     break;
 #else // (OPENSSL_VERSION_NUMBER >= 0x10100000L) || defined(OPENSSL_NO_SSL2)
   case context::sslv2:
-    handle_ = ::SSL_CTX_new(::SSLv2_method());
+    // handle_ = ::SSL_CTX_new(::SSLv2_method());
+    printk("[wangying]Compilation fails, temporarily changed from SSLv2_method to SSLv23_method.\n");
+    handle_ = ::SSL_CTX_new(::SSLv23_method());
     break;
   case context::sslv2_client:
     handle_ = ::SSL_CTX_new(::SSLv2_client_method());
@@ -123,15 +125,16 @@ context::context(context::method m)
         boost::asio::error::invalid_argument, "context");
     break;
 #else // defined(OPENSSL_NO_SSL3)
-  case context::sslv3:
-    handle_ = ::SSL_CTX_new(::SSLv3_method());
-    break;
-  case context::sslv3_client:
-    handle_ = ::SSL_CTX_new(::SSLv3_client_method());
-    break;
-  case context::sslv3_server:
-    handle_ = ::SSL_CTX_new(::SSLv3_server_method());
-    break;
+printk("[wangying] SSLv3 [Compilation failed, temporary comment].\n");
+  // case context::sslv3:
+  //   handle_ = ::SSL_CTX_new(::SSLv3_method());
+  //   break;
+  // case context::sslv3_client:
+  //   handle_ = ::SSL_CTX_new(::SSLv3_client_method());
+  //   break;
+  // case context::sslv3_server:
+  //   handle_ = ::SSL_CTX_new(::SSLv3_server_method());
+  //   break;
 #endif // defined(OPENSSL_NO_SSL3)
 
     // TLS v1.0.
@@ -270,8 +273,9 @@ context::context(context::method m)
 #endif // defined(SSL_TXT_TLSV1_2)
 
     // TLS v1.3.
-#if (OPENSSL_VERSION_NUMBER >= 0x10101000L) \
-    && !defined(LIBRESSL_VERSION_NUMBER)
+#if ((OPENSSL_VERSION_NUMBER >= 0x10101000L) \
+      && !defined(LIBRESSL_VERSION_NUMBER)) \
+    || defined(BOOST_ASIO_USE_WOLFSSL)
   case context::tlsv13:
     handle_ = ::SSL_CTX_new(::TLS_method());
     if (handle_)
@@ -296,16 +300,18 @@ context::context(context::method m)
       SSL_CTX_set_max_proto_version(handle_, TLS1_3_VERSION);
     }
     break;
-#else // (OPENSSL_VERSION_NUMBER >= 0x10101000L)
-      //   && !defined(LIBRESSL_VERSION_NUMBER)
+#else // ((OPENSSL_VERSION_NUMBER >= 0x10101000L)
+      //     && !defined(LIBRESSL_VERSION_NUMBER))
+      //   || defined(BOOST_ASIO_USE_WOLFSSL)
   case context::tlsv13:
   case context::tlsv13_client:
   case context::tlsv13_server:
     boost::asio::detail::throw_error(
         boost::asio::error::invalid_argument, "context");
     break;
-#endif // (OPENSSL_VERSION_NUMBER >= 0x10101000L)
-       //   && !defined(LIBRESSL_VERSION_NUMBER)
+#endif // ((OPENSSL_VERSION_NUMBER >= 0x10101000L)
+       //     && !defined(LIBRESSL_VERSION_NUMBER))
+       //   || defined(BOOST_ASIO_USE_WOLFSSL)
 
     // Any supported SSL/TLS version.
   case context::sslv23:
