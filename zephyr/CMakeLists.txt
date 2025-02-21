@@ -14,6 +14,8 @@ if(CONFIG_OPENBMC_BOOST)
                                 BOOST_COROUTINES_NO_DEPRECATION_WARNING 
                                 BOOST_HAS_UNISTD_H
                                 BOOST_ASIO_HAS_UNISTD_H
+                                BOOST_ASIO_SEPARATE_COMPILATION
+                                BOOST_BEAST_SEPARATE_COMPILATION
                                 BOOST_HAS_GETTIMEOFDAY)
     zephyr_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
 endif()
