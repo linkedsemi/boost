@@ -493,7 +493,9 @@ inline unsigned int get_num_cores()
       return(i);
     #else  
       return (__builtin_popcount(set) );
-    #endif  
+    #endif
+   #else
+      return 1;
    #endif
 }
 
