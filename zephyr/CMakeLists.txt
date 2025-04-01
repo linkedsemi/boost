@@ -1,12 +1,11 @@
 if(CONFIG_OPENBMC_BOOST)
-    zephyr_library()
+    zephyr_library_named(boost)
     zephyr_library_sources(${ZEPHYR_CURRENT_MODULE_DIR}/libs/coroutine/src/detail/coroutine_context.cpp
                             ${ZEPHYR_CURRENT_MODULE_DIR}/libs/coroutine/src/posix/stack_traits.cpp
                             ${ZEPHYR_CURRENT_MODULE_DIR}/libs/context/src/asm/make_riscv32_sysv_elf_gas.S
                             ${ZEPHYR_CURRENT_MODULE_DIR}/libs/context/src/asm/jump_riscv32_sysv_elf_gas.S
-
-                            
                             )
+
     zephyr_compile_definitions(BOOST_ASIO_DISABLE_THREADS
                                 BOOST_ALL_NO_LIB
                                 BOOST_SYSTEM_NO_DEPRECATED
@@ -17,5 +16,8 @@ if(CONFIG_OPENBMC_BOOST)
                                 BOOST_ASIO_SEPARATE_COMPILATION
                                 BOOST_BEAST_SEPARATE_COMPILATION
                                 BOOST_HAS_GETTIMEOFDAY)
-    zephyr_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
+
+    zephyr_export_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
+
+    message("ZEPHYR_CURRENT_LIBRARY: ${ZEPHYR_CURRENT_LIBRARY}")
 endif()
