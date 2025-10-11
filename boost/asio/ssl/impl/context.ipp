@@ -703,7 +703,9 @@ void context::use_certificate_file(
 {
   boost::system::error_code ec;
   use_certificate_file(filename, format, ec);
+#if 0
   boost::asio::detail::throw_error(ec, "use_certificate_file");
+#endif
 }
 
 BOOST_ASIO_SYNC_OP_VOID context::use_certificate_file(
@@ -725,15 +727,32 @@ BOOST_ASIO_SYNC_OP_VOID context::use_certificate_file(
       BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
     }
   }
-
+#ifdef __ZEPHYR__
+  if (handle_ == NULL) {
+      printk("[boost] SSL_CTX handle = NULL, cannot load certificate\n");
+  }
   ::ERR_clear_error();
-
+  int ret = ::SSL_CTX_use_certificate_file(handle_, filename.c_str(), file_type);
+  printk("[boost] SSL_CTX_use_certificate_file ret: %d (1 success)\n", ret);
+  if (ret != 1)
+  {
+    printk("[boost] SSL_CTX_use_certificate_file fail\n");
+    unsigned long err_code = ::ERR_get_error();
+    char err_msg[256] = {0};
+    ::ERR_error_string(err_code, err_msg);
+    printk("[boost] OpenSSL err_code: %lu, err_msg: %s\n", err_code, err_msg);
+    ec = translate_error(::ERR_get_error());
+    printk("[boost] boost value: %d, message: %s\n",
+               ec.value(), ec.message().c_str());
+    BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
+  }
+#else
   if (::SSL_CTX_use_certificate_file(handle_, filename.c_str(), file_type) != 1)
   {
     ec = translate_error(::ERR_get_error());
     BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
   }
-
+#endif
   ec = boost::system::error_code();
   BOOST_ASIO_SYNC_OP_VOID_RETURN(ec);
 }

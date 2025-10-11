@@ -115,9 +115,18 @@ namespace exception_ {
         try { throw; }
         catch(boost::contract::assertion_failure const& error) {
             // what = "assertion '...' failed: ...".
+#ifdef __ZEPHYR__
+            std::cout << k << error.what() << std::endl;
+#else
             std::cerr << k << error.what() << std::endl;
+#endif
+
         } catch(...) { // old_failure_key prints this, not above.
+#ifdef __ZEPHYR__
+            std::cout << k << "threw following exception:" << std::endl
+#else
             std::cerr << k << "threw following exception:" << std::endl
+#endif
                     << boost::current_exception_diagnostic_information();
         }
         std::terminate(); // Default handlers log and call terminate.
