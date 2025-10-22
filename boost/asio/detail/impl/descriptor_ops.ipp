@@ -165,7 +165,7 @@ bool set_internal_non_blocking(int d, state_type& state,
     return false;
   }
 
-#if defined(__SYMBIAN32__) || defined(__EMSCRIPTEN__)
+#if defined(__SYMBIAN32__) || defined(__EMSCRIPTEN__) || defined(__ZEPHYR__)
   int result = ::fcntl(d, F_GETFL, 0);
   get_last_error(ec, result < 0);
   if (result >= 0)
