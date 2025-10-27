@@ -94,12 +94,17 @@ public:
         {
             if(length)
             {
+#ifndef __ZEPHYR__
                 if(*length > body_.max_size())
                 {
                     BOOST_BEAST_ASSIGN_EC(ec, error::buffer_overflow);
                     return;
                 }
                 body_.reserve(beast::detail::clamp(*length));
+#else
+                constexpr std::uint64_t maxReserveSize = 32 * 1024;
+                body_.reserve(maxReserveSize);
+#endif
             }
             ec = {};
         }
