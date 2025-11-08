@@ -102,7 +102,7 @@ public:
                 }
                 body_.reserve(beast::detail::clamp(*length));
 #else
-                constexpr std::uint64_t maxReserveSize = 32 * 1024;
+                constexpr std::uint64_t maxReserveSize = 64 * 1024;
                 body_.reserve(maxReserveSize);
 #endif
             }
