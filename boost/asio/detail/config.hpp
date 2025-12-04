@@ -2284,7 +2284,7 @@
 // Workaround to support Zephyr
 #if defined(__ZEPHYR__)
 // # define ASIO_STANDALONE 1
-// # define ASIO_HAS_EVENTFD 1
+# define BOOST_ASIO_HAS_EVENTFD 1
 // # define ASIO_HAS_UNISTD_H 1
 
 // # if defined(ASIO_HAS_LOCAL_SOCKETS)
