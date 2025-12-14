@@ -67,16 +67,16 @@ make_fcontext:
     andi a0, a0, ~0xF
 
     # reserve space for context-data on context-stack
-    addi  a0, a0, -0x68
+    addi  a0, a0, -0x98
 
     # third arg of make_fcontext() == address of context-function
     # store address as a PC to jump in
-    sw  a2, 0x64(a0)
+    sw  a2, 0x94(a0)
 
     # save address of finish as return-address for context-function
     # will be entered after context-function returns (RA register)
     lla  a4, finish
-    sw  a4, 0x60(a0)
+    sw  a4, 0x90(a0)
 
     ret // return pointer to context-data (a0)
 
