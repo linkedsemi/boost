@@ -64,39 +64,39 @@
 .type   jump_fcontext, %function
 jump_fcontext:
     # prepare stack for GP + FPU
-    addi  sp, sp, -0x68
+    addi  sp, sp, -0x98
 
     # save fs0 - fs11
-    fsw  fs0, 0x00(sp)
-    fsw  fs1, 0x04(sp)
-    fsw  fs2, 0x08(sp)
-    fsw  fs3, 0x0c(sp)
-    fsw  fs4, 0x10(sp)
-    fsw  fs5, 0x14(sp)
-    fsw  fs6, 0x18(sp)
-    fsw  fs7, 0x1c(sp)
-    fsw  fs8, 0x20(sp)
-    fsw  fs9, 0x24(sp)
-    fsw  fs10, 0x28(sp)
-    fsw  fs11, 0x2c(sp)
+    fsd  fs0, 0x00(sp)
+    fsd  fs1, 0x08(sp)
+    fsd  fs2, 0x10(sp)
+    fsd  fs3, 0x18(sp)
+    fsd  fs4, 0x20(sp)
+    fsd  fs5, 0x28(sp)
+    fsd  fs6, 0x30(sp)
+    fsd  fs7, 0x38(sp)
+    fsd  fs8, 0x40(sp)
+    fsd  fs9, 0x48(sp)
+    fsd  fs10, 0x50(sp)
+    fsd  fs11, 0x58(sp)
 
     # save s0-s11, ra
-    sw  s0, 0x30(sp)
-    sw  s1, 0x34(sp)
-    sw  s2, 0x38(sp)
-    sw  s3, 0x3c(sp)
-    sw  s4, 0x40(sp)
-    sw  s5, 0x44(sp)
-    sw  s6, 0x48(sp)
-    sw  s7, 0x4c(sp)
-    sw  s8, 0x50(sp)
-    sw  s9, 0x54(sp)
-    sw  s10, 0x58(sp)
-    sw  s11, 0x5c(sp)
-    sw  ra, 0x60(sp)
+    sw  s0, 0x60(sp)
+    sw  s1, 0x64(sp)
+    sw  s2, 0x68(sp)
+    sw  s3, 0x6c(sp)
+    sw  s4, 0x70(sp)
+    sw  s5, 0x74(sp)
+    sw  s6, 0x78(sp)
+    sw  s7, 0x7c(sp)
+    sw  s8, 0x80(sp)
+    sw  s9, 0x84(sp)
+    sw  s10, 0x88(sp)
+    sw  s11, 0x8c(sp)
+    sw  ra, 0x90(sp)
 
     # save RA as PC
-    sw  ra, 0x64(sp)
+    sw  ra, 0x94(sp)
 
     # store SP (pointing to context-data) in A2
     mv  a2, sp
@@ -105,33 +105,33 @@ jump_fcontext:
     mv  sp, a0
 
     # load fs0 - fs11
-    flw  fs0, 0x00(sp)
-    flw  fs1, 0x04(sp)
-    flw  fs2, 0x08(sp)
-    flw  fs3, 0x0c(sp)
-    flw  fs4, 0x10(sp)
-    flw  fs5, 0x14(sp)
-    flw  fs6, 0x18(sp)
-    flw  fs7, 0x1c(sp)
-    flw  fs8, 0x20(sp)
-    flw  fs9, 0x24(sp)
-    flw  fs10, 0x28(sp)
-    flw  fs11, 0x2c(sp)
+    fld  fs0, 0x00(sp)
+    fld  fs1, 0x08(sp)
+    fld  fs2, 0x10(sp)
+    fld  fs3, 0x18(sp)
+    fld  fs4, 0x20(sp)
+    fld  fs5, 0x28(sp)
+    fld  fs6, 0x30(sp)
+    fld  fs7, 0x38(sp)
+    fld  fs8, 0x40(sp)
+    fld  fs9, 0x48(sp)
+    fld  fs10, 0x50(sp)
+    fld  fs11, 0x58(sp)
 
     # load s0-s11,ra
-    lw  s0, 0x30(sp)
-    lw  s1, 0x34(sp)
-    lw  s2, 0x38(sp)
-    lw  s3, 0x3c(sp)
-    lw  s4, 0x40(sp)
-    lw  s5, 0x44(sp)
-    lw  s6, 0x48(sp)
-    lw  s7, 0x4c(sp)
-    lw  s8, 0x50(sp)
-    lw  s9, 0x54(sp)
-    lw  s10, 0x58(sp)
-    lw  s11, 0x5c(sp)
-    lw  ra, 0x60(sp)
+    lw  s0, 0x60(sp)
+    lw  s1, 0x64(sp)
+    lw  s2, 0x68(sp)
+    lw  s3, 0x6c(sp)
+    lw  s4, 0x70(sp)
+    lw  s5, 0x74(sp)
+    lw  s6, 0x78(sp)
+    lw  s7, 0x7c(sp)
+    lw  s8, 0x80(sp)
+    lw  s9, 0x84(sp)
+    lw  s10, 0x88(sp)
+    lw  s11, 0x8c(sp)
+    lw  ra, 0x90(sp)
 
     # return transfer_t from jump
     # pass transfer_t as first arg in context function
@@ -139,10 +139,10 @@ jump_fcontext:
     mv a0, a2
 
     # load pc
-    lw  a2, 0x64(sp)
+    lw  a2, 0x94(sp)
 
     # restore stack from GP + FPU
-    addi  sp, sp, 0x68
+    addi  sp, sp, 0x98
 
     jr a2
 .size   jump_fcontext,.-jump_fcontext
