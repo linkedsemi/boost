@@ -690,7 +690,10 @@
 # endif // !defined(BOOST_ASIO_DISABLE_STD_ALIGNED_ALLOC)
 #endif // !defined(BOOST_ASIO_HAS_STD_ALIGNED_ALLOC)
 
-#define BOOST_ASIO_HAS_STD_ALIGNED_ALLOC 1
+// Zephyr doesn't have std::aligned_alloc in its libc
+#if !defined(__ZEPHYR__)
+# define BOOST_ASIO_HAS_STD_ALIGNED_ALLOC 1
+#endif
 
 // Standard library support for std::align.
 #if !defined(BOOST_ASIO_HAS_STD_ALIGN)
