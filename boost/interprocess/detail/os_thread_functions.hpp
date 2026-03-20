@@ -41,7 +41,11 @@
 #  include <boost/winapi/thread.hpp>
 #else
 #  include <pthread.h>
+#ifdef __ZEPHYR__
+#  include <sys/unistd.h>
+#else
 #  include <unistd.h>
+#endif
 #  include <sched.h>
 #  include <time.h>
 #  ifdef BOOST_INTERPROCESS_BSD_DERIVATIVE

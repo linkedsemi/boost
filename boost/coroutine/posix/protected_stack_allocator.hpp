@@ -14,9 +14,6 @@ extern "C" {
 #include <unistd.h>
 }
 
-#if defined(__ZEPHYR__)
-#include <basu_zephyr_compat.h>
-#endif
 
 #if defined(BOOST_USE_VALGRIND)
 #include <valgrind/valgrind.h>
