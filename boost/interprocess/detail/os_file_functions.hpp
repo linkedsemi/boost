@@ -33,7 +33,11 @@
 #  include <wchar.h> //wcsxxx()
 #else
 #  ifdef BOOST_HAS_UNISTD_H
+#ifdef __ZEPHYR__
+#     include <sys/fcntl.h>
+#else
 #     include <fcntl.h>
+#endif
 #     include <unistd.h>
 #     include <sys/types.h>
 #     include <sys/stat.h>
