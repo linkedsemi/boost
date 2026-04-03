@@ -111,11 +111,11 @@ public:
 
 private:
   // The top of the stack of calls for the current thread.
-  static tss_ptr<context> top_;
+  static thread_local tss_ptr<context> top_;
 };
 
 template <typename Key, typename Value>
-tss_ptr<typename call_stack<Key, Value>::context>
+thread_local tss_ptr<typename call_stack<Key, Value>::context>
 call_stack<Key, Value>::top_;
 
 } // namespace detail
