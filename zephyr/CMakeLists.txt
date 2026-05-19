@@ -18,7 +18,10 @@ if(CONFIG_OPENBMC_BOOST)
                                 # BOOST_BEAST_SEPARATE_COMPILATION
                                 BOOST_HAS_GETTIMEOFDAY)
 
-    zephyr_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
+    zephyr_library_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
 
-    message("ZEPHYR_CURRENT_LIBRARY: ${ZEPHYR_CURRENT_LIBRARY}")
+    zephyr_export_include_directories(${ZEPHYR_CURRENT_MODULE_DIR})
+
+    zephyr_library_link_libraries(zephyr-osal)
+
 endif()
