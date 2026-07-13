@@ -346,6 +346,12 @@ void select_reactor::do_add_timer_queue(timer_queue_base& queue)
 {
   mutex::scoped_lock lock(mutex_);
   timer_queues_.insert(&queue);
+#if defined(__ZEPHYR__)
+  // Wake up the reactor in case it's blocked in select() with an empty timer queue.
+  // This ensures that when a timer is later added (via expires_after/schedule_timer),
+  // the reactor will re-check the timer queues with the correct timeout.
+  interrupter_.interrupt();
+#endif
 }
 
 void select_reactor::do_remove_timer_queue(timer_queue_base& queue)

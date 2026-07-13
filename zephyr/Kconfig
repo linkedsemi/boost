@@ -1,4 +1,6 @@
 
 config OPENBMC_BOOST
     bool "openbmc boost"
-    
+    # Boost.Asio's socket_ops.ipp needs ioctl(), provided by Zephyr's
+    # X/Open streams option (lib/posix/options/stropts.c -> zvfs_ioctl).
+    select XOPEN_STREAMS

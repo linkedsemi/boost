@@ -497,7 +497,22 @@ std::size_t scheduler::do_run_one(mutex::scoped_lock& lock,
     }
     else
     {
+#if defined(__ZEPHYR__)
+      // Check stopped_ before clearing the event to avoid signal loss
+      // This is a workaround for Zephyr pthread_cond_broadcast issue
+      if (stopped_)
+        break;
+#endif
+
       wakeup_event_.clear(lock);
+
+#if defined(__ZEPHYR__)
+      // Check stopped_ again after clearing but before waiting
+      // This ensures we don't miss a stop() call between clear() and wait()
+      if (stopped_)
+        break;
+#endif
+
       wakeup_event_.wait(lock);
     }
   }

@@ -8,7 +8,34 @@
 
 extern "C" {
 #include <signal.h>
+#ifdef __ZEPHYR__
+// Zephyr platform compatibility for resource.h
+#include <zephyr/kernel.h>
+// Define types for getrlimit() that are not available in Zephyr
+#ifndef RLIM_INFINITY
+#define RLIM_INFINITY (~0UL)
+#endif
+typedef unsigned long rlim_t;
+struct rlimit {
+    rlim_t rlim_cur;
+    rlim_t rlim_max;
+};
+#ifndef RLIMIT_STACK
+#define RLIMIT_STACK 3
+#endif
+// Stub getrlimit() for Zephyr
+inline int getrlimit(int resource, struct rlimit *rlim) {
+    (void)resource;
+    // Return a reasonable default stack limit for Zephyr
+    if (rlim) {
+        rlim->rlim_cur = CONFIG_MAIN_STACK_SIZE * 4;
+        rlim->rlim_max = RLIM_INFINITY;
+    }
+    return 0;
+}
+#else
 #include <sys/resource.h>
+#endif
 #include <sys/time.h>
 }
 #include <unistd.h>

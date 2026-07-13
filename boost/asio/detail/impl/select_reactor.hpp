@@ -67,6 +67,19 @@ void select_reactor::schedule_timer(timer_queue<Time_Traits>& queue,
     return;
   }
 
+#if defined(__ZEPHYR__)
+  // Check if timer is already expired
+  const typename Time_Traits::time_type now = Time_Traits::now();
+  bool is_expired = !Time_Traits::less_than(now, time);
+
+  if (is_expired)
+  {
+    // Timer is already expired, post immediate completion
+    scheduler_.post_immediate_completion(op, false);
+    return;
+  }
+#endif
+
   bool earliest = queue.enqueue_timer(time, timer, op);
   scheduler_.work_started();
   if (earliest)
