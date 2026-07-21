@@ -214,6 +214,21 @@ struct sockaddr_un_type { u_short sun_family; char sun_path[108]; };
 # define BOOST_ASIO_OS_DEF_AF_UNSPEC AF_UNSPEC
 # define BOOST_ASIO_OS_DEF_AF_INET AF_INET
 # define BOOST_ASIO_OS_DEF_AF_INET6 AF_INET6
+# if defined(__ZEPHYR__)
+// Zephyr may not have all socket type and message flags, provide fallback definitions
+#  if !defined(SOCK_SEQPACKET)
+#   define SOCK_SEQPACKET 5
+#  endif
+#  if !defined(MSG_OOB)
+#   define MSG_OOB 0x1
+#  endif
+#  if !defined(MSG_DONTROUTE)
+#   define MSG_DONTROUTE 0x4
+#  endif
+#  if !defined(MSG_EOR)
+#   define MSG_EOR 0
+#  endif
+# endif
 # define BOOST_ASIO_OS_DEF_SOCK_STREAM SOCK_STREAM
 # define BOOST_ASIO_OS_DEF_SOCK_DGRAM SOCK_DGRAM
 # define BOOST_ASIO_OS_DEF_SOCK_RAW SOCK_RAW
@@ -248,6 +263,45 @@ struct sockaddr_un_type { u_short sun_family; char sun_path[108]; };
 # define BOOST_ASIO_OS_DEF_SO_RCVLOWAT SO_RCVLOWAT
 # define BOOST_ASIO_OS_DEF_SO_REUSEADDR SO_REUSEADDR
 # define BOOST_ASIO_OS_DEF_TCP_NODELAY TCP_NODELAY
+# if defined(__ZEPHYR__)
+// Zephyr may not have all multicast macros, provide fallback definitions
+#  if !defined(IP_MULTICAST_IF)
+#   define IP_MULTICAST_IF 2
+#  endif
+#  if !defined(IP_MULTICAST_TTL)
+#   define IP_MULTICAST_TTL 3
+#  endif
+#  if !defined(IP_MULTICAST_LOOP)
+#   define IP_MULTICAST_LOOP 4
+#  endif
+#  if !defined(IP_ADD_MEMBERSHIP)
+#   define IP_ADD_MEMBERSHIP 5
+#  endif
+#  if !defined(IP_DROP_MEMBERSHIP)
+#   define IP_DROP_MEMBERSHIP 6
+#  endif
+#  if !defined(IP_TTL)
+#   define IP_TTL 7
+#  endif
+#  if !defined(IPV6_UNICAST_HOPS)
+#   define IPV6_UNICAST_HOPS 4
+#  endif
+#  if !defined(IPV6_MULTICAST_IF)
+#   define IPV6_MULTICAST_IF 9
+#  endif
+#  if !defined(IPV6_MULTICAST_HOPS)
+#   define IPV6_MULTICAST_HOPS 10
+#  endif
+#  if !defined(IPV6_MULTICAST_LOOP)
+#   define IPV6_MULTICAST_LOOP 11
+#  endif
+#  if !defined(IPV6_JOIN_GROUP)
+#   define IPV6_JOIN_GROUP 12
+#  endif
+#  if !defined(IPV6_LEAVE_GROUP)
+#   define IPV6_LEAVE_GROUP 13
+#  endif
+# endif
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_IF IP_MULTICAST_IF
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_TTL IP_MULTICAST_TTL
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_LOOP IP_MULTICAST_LOOP
@@ -307,12 +361,28 @@ struct in4_mreq_type
   struct in_addr imr_multiaddr;
   struct in_addr imr_interface;
 };
+# elif defined(__ZEPHYR__)
+// Zephyr doesn't provide ip_mreq, define it manually
+struct in4_mreq_type
+{
+  struct in_addr imr_multiaddr;
+  struct in_addr imr_interface;
+};
 # else
 typedef ip_mreq in4_mreq_type;
 # endif
 typedef sockaddr_in sockaddr_in4_type;
 typedef in6_addr in6_addr_type;
+# if defined(__ZEPHYR__)
+// Zephyr's ipv6_mreq may not have ipv6mr_interface, define full structure
+struct in6_mreq_type
+{
+  struct in6_addr ipv6mr_multiaddr;
+  unsigned int ipv6mr_interface;
+};
+# else
 typedef ipv6_mreq in6_mreq_type;
+# endif
 typedef sockaddr_in6 sockaddr_in6_type;
 typedef sockaddr_storage sockaddr_storage_type;
 typedef sockaddr_un sockaddr_un_type;
@@ -330,6 +400,21 @@ typedef int signed_size_type;
 # define BOOST_ASIO_OS_DEF_AF_UNSPEC AF_UNSPEC
 # define BOOST_ASIO_OS_DEF_AF_INET AF_INET
 # define BOOST_ASIO_OS_DEF_AF_INET6 AF_INET6
+# if defined(__ZEPHYR__)
+// Zephyr may not have all socket type and message flags, provide fallback definitions
+#  if !defined(SOCK_SEQPACKET)
+#   define SOCK_SEQPACKET 5
+#  endif
+#  if !defined(MSG_OOB)
+#   define MSG_OOB 0x1
+#  endif
+#  if !defined(MSG_DONTROUTE)
+#   define MSG_DONTROUTE 0x4
+#  endif
+#  if !defined(MSG_EOR)
+#   define MSG_EOR 0
+#  endif
+# endif
 # define BOOST_ASIO_OS_DEF_SOCK_STREAM SOCK_STREAM
 # define BOOST_ASIO_OS_DEF_SOCK_DGRAM SOCK_DGRAM
 # define BOOST_ASIO_OS_DEF_SOCK_RAW SOCK_RAW
@@ -364,6 +449,45 @@ typedef int signed_size_type;
 # define BOOST_ASIO_OS_DEF_SO_RCVLOWAT SO_RCVLOWAT
 # define BOOST_ASIO_OS_DEF_SO_REUSEADDR SO_REUSEADDR
 # define BOOST_ASIO_OS_DEF_TCP_NODELAY TCP_NODELAY
+# if defined(__ZEPHYR__)
+// Zephyr may not have all multicast macros, provide fallback definitions
+#  if !defined(IP_MULTICAST_IF)
+#   define IP_MULTICAST_IF 2
+#  endif
+#  if !defined(IP_MULTICAST_TTL)
+#   define IP_MULTICAST_TTL 3
+#  endif
+#  if !defined(IP_MULTICAST_LOOP)
+#   define IP_MULTICAST_LOOP 4
+#  endif
+#  if !defined(IP_ADD_MEMBERSHIP)
+#   define IP_ADD_MEMBERSHIP 5
+#  endif
+#  if !defined(IP_DROP_MEMBERSHIP)
+#   define IP_DROP_MEMBERSHIP 6
+#  endif
+#  if !defined(IP_TTL)
+#   define IP_TTL 7
+#  endif
+#  if !defined(IPV6_UNICAST_HOPS)
+#   define IPV6_UNICAST_HOPS 4
+#  endif
+#  if !defined(IPV6_MULTICAST_IF)
+#   define IPV6_MULTICAST_IF 9
+#  endif
+#  if !defined(IPV6_MULTICAST_HOPS)
+#   define IPV6_MULTICAST_HOPS 10
+#  endif
+#  if !defined(IPV6_MULTICAST_LOOP)
+#   define IPV6_MULTICAST_LOOP 11
+#  endif
+#  if !defined(IPV6_JOIN_GROUP)
+#   define IPV6_JOIN_GROUP 12
+#  endif
+#  if !defined(IPV6_LEAVE_GROUP)
+#   define IPV6_LEAVE_GROUP 13
+#  endif
+# endif
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_IF IP_MULTICAST_IF
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_TTL IP_MULTICAST_TTL
 # define BOOST_ASIO_OS_DEF_IP_MULTICAST_LOOP IP_MULTICAST_LOOP

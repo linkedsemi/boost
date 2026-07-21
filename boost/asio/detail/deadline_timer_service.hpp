@@ -71,8 +71,16 @@ public:
         deadline_timer_service<Time_Traits> >(context),
       scheduler_(boost::asio::use_service<timer_scheduler>(context))
   {
+#if defined(__ZEPHYR__)
+    // IMPORTANT: Add timer_queue BEFORE calling init_task(), because init_task()
+    // wakes up the reactor thread which calls wait_duration_usec(). If timer_queue
+    // is not added yet, wait_duration_usec() will return the default 300s timeout.
+    scheduler_.add_timer_queue(timer_queue_);
+    scheduler_.init_task();
+#else
     scheduler_.init_task();
     scheduler_.add_timer_queue(timer_queue_);
+#endif
   }
 
   // Destructor.

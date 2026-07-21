@@ -142,12 +142,29 @@ struct chrono_time_traits
 
     int64_t total_milliseconds() const
     {
+#if defined(__ZEPHYR__)
+      // On Zephyr, steady_clock::duration is in nanoseconds.
+      // Direct conversion: nanoseconds -> milliseconds = count / 1000000
+      if (d_.count() <= 0)
+        return 0;
+      return static_cast<int64_t>(d_.count() / 1000000);
+#else
       return duration_cast<1, 1000>();
+#endif
     }
 
     int64_t total_microseconds() const
     {
+#if defined(__ZEPHYR__)
+      // On Zephyr, steady_clock::duration is in nanoseconds.
+      // Direct conversion: nanoseconds -> microseconds = count / 1000
+      // This avoids issues with period::den being incorrect in some TUs.
+      if (d_.count() <= 0)
+        return 0;
+      return static_cast<int64_t>(d_.count() / 1000);
+#else
       return duration_cast<1, 1000000>();
+#endif
     }
 
   private:

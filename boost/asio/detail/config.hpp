@@ -690,7 +690,9 @@
 # endif // !defined(BOOST_ASIO_DISABLE_STD_ALIGNED_ALLOC)
 #endif // !defined(BOOST_ASIO_HAS_STD_ALIGNED_ALLOC)
 
-#define BOOST_ASIO_HAS_STD_ALIGNED_ALLOC 1
+// The following line was incorrectly forcing BOOST_ASIO_HAS_STD_ALIGNED_ALLOC to 1
+// regardless of the above checks. It has been removed to allow proper detection.
+// #define BOOST_ASIO_HAS_STD_ALIGNED_ALLOC 1
 
 // Standard library support for std::align.
 #if !defined(BOOST_ASIO_HAS_STD_ALIGN)
