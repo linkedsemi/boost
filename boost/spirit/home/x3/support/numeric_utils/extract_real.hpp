@@ -97,11 +97,11 @@ namespace boost { namespace spirit { namespace x3 { namespace extension
         return neg ? (std::copysign)(n, -1.) : n;
     }
 
-    inline long double
-    negate(bool neg, long double n)
-    {
-        return neg ? (std::copysignl)(n, -1.) : n;
-    }
+    // inline long double
+    // negate(bool neg, long double n)
+    // {
+    //     return neg ? (std::copysignl)(n, -1.) : n;
+    // }
 
     template <typename T>
     inline T
